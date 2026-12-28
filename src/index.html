@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RamiTiles</title>
+</head>
+<body>
+<header>
+  <select id="level" aria-label="Difficulté"><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option></select>
+  <button id="prev" aria-label="Puzzle précédent">‹</button>
+  <strong id="num"></strong>
+  <button id="next" aria-label="Puzzle suivant">›</button>
+</header>
+<p id="msg" role="status"></p>
+<main id="board"></main>
+<footer>
+  <div id="rack"></div>
+  <nav><button id="undo">Annuler</button><button id="reset">Recommencer</button><button id="hint">Indice</button><button id="sol">Solution</button></nav>
+</footer>
+</body>
+</html>
