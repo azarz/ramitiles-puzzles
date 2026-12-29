@@ -7,6 +7,7 @@
 </head>
 <body>
 <header>
+  <button id="open" aria-label="Menu des puzzles">☰</button>
   <select id="level" aria-label="Difficulté"><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option></select>
   <button id="prev" aria-label="Puzzle précédent">‹</button>
   <strong id="num"></strong>
@@ -18,5 +19,11 @@
   <div id="rack"></div>
   <nav><button id="undo">Annuler</button><button id="reset">Recommencer</button><button id="hint">Indice</button><button id="sol">Solution</button></nav>
 </footer>
+<dialog id="menu" aria-label="Puzzles">
+  <form method="dialog"><strong id="count"></strong><button>Fermer</button></form>
+  <div id="tabs"></div>
+  <div id="pages"><button id="before" aria-label="100 précédents">‹</button><span id="range"></span><button id="after" aria-label="100 suivants">›</button></div>
+  <div id="grid"></div>
+</dialog>
 </body>
 </html>

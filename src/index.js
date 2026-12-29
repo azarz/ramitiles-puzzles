@@ -8,6 +8,8 @@ const store = {
 };
 let { level = 'facile', number = 1 } = store.get('current') || {};
 const done = store.get('done') || {};
+const PAGE = 100;
+let tab, page;
 let puzzle, state, history, selected = new Set(), note = '';
 
 // Chaque tuile a un identifiant unique pour distinguer les doublons.
@@ -84,6 +86,40 @@ function render() {
   $('msg').textContent = won ? 'Résolu, bravo ! Passez au suivant avec ›.'
     : note || 'Posez toutes vos tuiles : touchez-en une ou plusieurs, puis leur destination.';
 }
+
+const LABELS = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
+function button(text, cls, onclick) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.className = cls;
+  b.onclick = onclick;
+  return b;
+}
+function renderMenu() {
+  $('tabs').replaceChildren(...Object.keys(LABELS).map(l =>
+    button(LABELS[l], l === tab ? 'on' : '', () => { tab = l; renderMenu(); })));
+  $('grid').replaceChildren(...Array.from({ length: PAGE }, (_, i) => {
+    const n = page * PAGE + i + 1, ok = done[`${tab}-${n}`];
+    const b = button(ok ? `${n} ✓` : n, `${ok ? 'solved' : ''}${tab === level && n === number ? ' current' : ''}`,
+      () => { level = tab; number = n; $('menu').close(); load(); });
+    b.setAttribute('aria-label', `Puzzle ${n}${ok ? ', réussi' : ''}`);
+    return b;
+  }));
+  const solved = Object.keys(done).filter(k => k.startsWith(`${tab}-`)).length;
+  $('count').textContent = `Réussis : ${solved}`;
+  $('range').textContent = `${page * PAGE + 1} – ${(page + 1) * PAGE}`;
+  $('before').disabled = page === 0;
+}
+$('open').onclick = () => {
+  tab = level;
+  page = Math.floor((number - 1) / PAGE);
+  renderMenu();
+  $('menu').showModal();
+  $('grid').querySelector('.current')?.scrollIntoView({ block: 'center' });
+};
+
+$('before').onclick = () => { page--; renderMenu(); };
+$('after').onclick = () => { page++; renderMenu(); };
 
 const show = s => s.map(t => `${val(t)}${'RBON'[col(t)]}`).join(' ');
 $('level').onchange = e => { level = e.target.value; number = 1; load(); };
