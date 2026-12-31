@@ -122,6 +122,7 @@ function renderMenu() {
   $('range').textContent = `${page * PAGE + 1} – ${(page + 1) * PAGE}`;
   $('before').disabled = page === 0;
 }
+$('help').onclick = () => $('help-dialog').showModal();
 $('open').onclick = () => {
   tab = level;
   page = Math.floor((number - 1) / PAGE);

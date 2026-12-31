@@ -29,3 +29,28 @@ dialog form { position: sticky; top: 0; display: flex; justify-content: space-be
 #grid .solved { background: #2e9e5b; color: #fff; font-weight: 700; }
 #grid .current { outline: 3px solid #ffd84a; }
 #pages { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+/* Aide : libellé complet sur grand écran, point d'interrogation sur mobile. */
+.help-mobile { display: none; }
+#help { white-space: nowrap; }
+#help-dialog { width: min(94vw, 520px); max-height: 85dvh; overflow-y: auto; }
+#help-dialog .help-heading { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; background: #0f3a45; }
+#help-title { font-size: 1.15rem; }
+.help-content { padding: 0 2px 8px; line-height: 1.5; }
+.help-content h3 { margin: 20px 0 8px; font-size: 1rem; }
+.help-content p { margin: 7px 0; }
+.help-intro { padding: 10px 12px; border-radius: 8px; background: #ffffff12; }
+.rule { padding: 10px 12px; margin: 8px 0; border: 1px solid #ffffff30; border-radius: 8px; }
+.rule p { font-size: .94rem; }
+.example { display: flex; gap: 5px; padding: 8px 0 3px; }
+.example .tile { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 30px; }
+.help-content ol { padding-left: 22px; }
+.help-content li { padding-left: 3px; margin: 8px 0; }
+.help-note { padding: 10px 12px; border-left: 3px solid #ffd84a; background: #ffffff12; border-radius: 4px; }
+@media (max-width: 520px) {
+  .help-desktop { display: none; }
+  .help-mobile { display: inline; }
+  #help { min-width: 38px; min-height: 38px; padding: 5px 11px; border-radius: 50%; font-weight: 800; }
+  header { gap: 6px; }
+  #help-dialog { padding: 0 14px 12px; }
+}

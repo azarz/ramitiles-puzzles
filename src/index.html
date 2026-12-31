@@ -8,6 +8,7 @@
 <body>
 <header>
   <button id="open" aria-label="Menu des puzzles">☰</button>
+  <button id="help" aria-label="Comment jouer ?"><span class="help-desktop">Comment jouer ?</span><span class="help-mobile">?</span></button>
   <select id="level" aria-label="Difficulté"><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option><option value="tresDifficile">Très difficile</option><option value="extreme">Extrême</option></select>
   <button id="prev" aria-label="Puzzle précédent">‹</button>
   <strong id="num"></strong>
@@ -24,6 +25,35 @@
   <div id="tabs"></div>
   <div id="pages"><button id="before" aria-label="100 précédents">‹</button><span id="range"></span><button id="after" aria-label="100 suivants">›</button></div>
   <div id="grid"></div>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <form method="dialog" class="help-heading">
+    <strong id="help-title">Comment jouer ?</strong>
+    <button aria-label="Fermer">Fermer</button>
+  </form>
+  <section class="help-content">
+    <p class="help-intro">Le but : placer <strong>toutes les tuiles jaunes</strong> de votre chevalet sur la table, en formant uniquement des combinaisons valides.</p>
+    <h3>Les combinaisons autorisées</h3>
+    <div class="rule">
+      <strong>Suite</strong>
+      <p>Au moins 3 nombres qui se suivent, tous de la même couleur.</p>
+      <div class="example"><span class="tile c0">4</span><span class="tile c0">5</span><span class="tile c0">6</span><span class="tile c0">7</span></div>
+    </div>
+    <div class="rule">
+      <strong>Série</strong>
+      <p>3 ou 4 tuiles du même nombre, avec des couleurs différentes.</p>
+      <div class="example"><span class="tile c0">8</span><span class="tile c1">8</span><span class="tile c2">8</span><span class="tile c3">8</span></div>
+    </div>
+    <h3>Comment déplacer les tuiles ?</h3>
+    <ol>
+      <li><strong>Sélectionnez</strong> une ou plusieurs tuiles en les touchant. Elles se soulèvent.</li>
+      <li><strong>Touchez leur destination</strong> : une combinaison sur la table, ou « + nouveau » pour créer une nouvelle combinaison.</li>
+      <li>Vous pouvez réorganiser les tuiles déjà posées pour faire de la place, mais chaque combinaison doit rester valide à la fin.</li>
+    </ol>
+    <p class="help-note">Les tuiles jaunes viennent du chevalet : elles doivent toutes rejoindre la table. Les tuiles déjà sur la table ne peuvent pas retourner au chevalet. Il n’y a pas de joker.</p>
+    <h3>Besoin d’un coup de main ?</h3>
+    <p><strong>Annuler</strong> revient sur le dernier déplacement. <strong>Recommencer</strong> remet le puzzle à zéro. <strong>Indice</strong> donne une piste et <strong>Solution</strong> affiche une solution complète.</p>
+  </section>
 </dialog>
 </body>
 </html>
