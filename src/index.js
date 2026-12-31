@@ -122,7 +122,35 @@ function renderMenu() {
   $('range').textContent = `${page * PAGE + 1} – ${(page + 1) * PAGE}`;
   $('before').disabled = page === 0;
 }
-$('help').onclick = () => $('help-dialog').showModal();
+// L'aide doit rester utilisable sur mobile, y compris si <dialog>.showModal()
+ // n'est pas disponible dans un navigateur ancien ou embarqué.
+const helpDialog = $('help-dialog');
+const openHelp = event => {
+  event?.preventDefault();
+  if (typeof helpDialog.showModal === 'function') {
+    if (!helpDialog.open) helpDialog.showModal();
+  } else {
+    helpDialog.setAttribute('open', '');
+    helpDialog.classList.add('help-fallback-open');
+  }
+};
+$('help').addEventListener('click', openHelp);
+helpDialog.addEventListener('click', event => {
+  if (event.target === helpDialog) {
+    if (typeof helpDialog.close === 'function') helpDialog.close();
+    else {
+      helpDialog.removeAttribute('open');
+      helpDialog.classList.remove('help-fallback-open');
+    }
+  }
+});
+helpDialog.querySelector('.help-heading button')?.addEventListener('click', event => {
+  if (typeof helpDialog.close !== 'function') {
+    event.preventDefault();
+    helpDialog.removeAttribute('open');
+    helpDialog.classList.remove('help-fallback-open');
+  }
+});
 $('open').onclick = () => {
   tab = level;
   page = Math.floor((number - 1) / PAGE);

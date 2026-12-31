@@ -31,7 +31,7 @@ dialog form { position: sticky; top: 0; display: flex; justify-content: space-be
 #pages { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 
 /* Aide : libellé complet sur grand écran, point d'interrogation sur mobile. */
-.help-mobile { display: none; }
+.help-mobile { display: none !important; }
 #help { white-space: nowrap; }
 #help-dialog { width: min(94vw, 520px); max-height: 85dvh; overflow-y: auto; }
 #help-dialog .help-heading { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; background: #0f3a45; }
@@ -48,9 +48,19 @@ dialog form { position: sticky; top: 0; display: flex; justify-content: space-be
 .help-content li { padding-left: 3px; margin: 8px 0; }
 .help-note { padding: 10px 12px; border-left: 3px solid #ffd84a; background: #ffffff12; border-radius: 4px; }
 @media (max-width: 520px) {
-  .help-desktop { display: none; }
-  .help-mobile { display: inline; }
+  .help-desktop { display: none !important; }
+  .help-mobile { display: inline !important; }
   #help { min-width: 38px; min-height: 38px; padding: 5px 11px; border-radius: 50%; font-weight: 800; }
   header { gap: 6px; }
   #help-dialog { padding: 0 14px 12px; }
+}
+
+/* Fallback d'affichage pour les navigateurs sans prise en charge de showModal(). */
+#help-dialog.help-fallback-open {
+  display: block;
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  box-shadow: 0 12px 48px #0008;
 }

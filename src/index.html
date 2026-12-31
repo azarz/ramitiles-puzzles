@@ -8,7 +8,10 @@
 <body>
 <header>
   <button id="open" aria-label="Menu des puzzles">☰</button>
-  <button id="help" aria-label="Comment jouer ?"><span class="help-desktop">Comment jouer ?</span><span class="help-mobile">?</span></button>
+  <button id="help" type="button" aria-label="Comment jouer ?" title="Comment jouer ?">
+    <span class="help-desktop">Comment jouer ?</span>
+    <span class="help-mobile" aria-hidden="true">?</span>
+  </button>
   <select id="level" aria-label="Difficulté"><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="difficile">Difficile</option><option value="tresDifficile">Très difficile</option><option value="extreme">Extrême</option></select>
   <button id="prev" aria-label="Puzzle précédent">‹</button>
   <strong id="num"></strong>
