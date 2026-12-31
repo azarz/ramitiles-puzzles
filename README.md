@@ -14,7 +14,7 @@ Puis ouvrir http://localhost:8080 dans le navigateur.
     npm install && npm start
 Ouvrir sur le téléphone http://ADRESSE-IP-DE-L-ORDINATEUR:8080
 
-`npm test` vérifie 300 puzzles. `npm run build` crée la version statique dans `dist/`.
+`npm test` vérifie 320 puzzles. `npm run build` crée la version statique dans `dist/`.
 
 ## Règles
 Suite : au moins 3 nombres consécutifs d'une couleur. Série : 3 ou 4 fois le même nombre, couleurs différentes.

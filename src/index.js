@@ -13,7 +13,19 @@ let tab, page;
 let puzzle, state, history, selected = new Set(), note = '';
 
 // Chaque tuile a un identifiant unique pour distinguer les doublons.
+let pending;
 function load() {
+  // Les niveaux élevés prennent quelques secondes : afficher le message avant de calculer.
+  clearTimeout(pending);
+  $('level').value = level;
+  $('num').textContent = `n° ${number}`;
+  $('msg').textContent = 'Préparation du puzzle…';
+  document.body.classList.add('loading');
+  pending = setTimeout(build, 50);
+}
+
+function build() {
+  document.body.classList.remove('loading');
   puzzle = generate(level, number);
   let id = 0;
   const tile = mine => t => ({ id: id++, t, mine });
@@ -87,7 +99,7 @@ function render() {
     : note || 'Posez toutes vos tuiles : touchez-en une ou plusieurs, puis leur destination.';
 }
 
-const LABELS = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
+const LABELS = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile', tresDifficile: 'Très difficile', extreme: 'Extrême' };
 function button(text, cls, onclick) {
   const b = document.createElement('button');
   b.textContent = text;

@@ -1,8 +1,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #164e5c; color: #fff; font: 16px ui-rounded, system-ui, sans-serif; }
 header, nav { display: flex; gap: 8px; align-items: center; justify-content: center; }
-header { padding: 10px; }
+header { padding: 10px; flex-wrap: wrap; }
 button, select { font: inherit; padding: 8px 10px; border: 0; border-radius: 6px; background: #f3f0e6; color: #222; }
+body.loading :is(main, footer) { opacity: .4; pointer-events: none; }
 button:disabled { opacity: .45; }
 #msg { margin: 0; padding: 0 12px; text-align: center; min-height: 3em; }
 main { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; padding: 10px; }
@@ -20,8 +21,8 @@ nav button { font-size: 14px; }
 dialog { width: min(94vw, 480px); max-height: 85dvh; padding: 0 12px 12px; border: 0; border-radius: 12px; background: #0f3a45; color: #fff; }
 dialog::backdrop { background: #0009; }
 dialog form { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; background: #0f3a45; }
-#tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-#tabs button { flex: 1; }
+#tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#tabs button { flex: 1 0 30%; }
 #tabs .on { outline: 3px solid #ffd84a; }
 #grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 #grid button { min-height: 44px; padding: 4px; }

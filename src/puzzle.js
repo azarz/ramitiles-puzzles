@@ -8,15 +8,30 @@ function isValid(set) {
   return c.every(x => x === c[0]) && v.every((x, i) => !i || x === v[i - 1] + 1);
 }
 
+// Positions impossibles, partagées entre les appels : la recherche est bien plus rapide.
+const dead = new Set();
+
+// La tuile t peut-elle faire partie d'au moins une combinaison ?
+function usable(n, t) {
+  const c = t & 3, first = t - c;
+  if (!!n[first] + !!n[first + 1] + !!n[first + 2] + !!n[first + 3] >= 3) return true;
+  let len = 1;
+  for (let x = t - 4; x >= 0 && n[x]; x -= 4) len++;
+  for (let x = t + 4; x < 52 && n[x]; x += 4) len++;
+  return len >= 3;
+}
+
 // Découpe toutes les tuiles en combinaisons valides, ou renvoie null.
 function solve(tiles) {
-  const n = Array(52).fill(0), dead = new Set();
+  const n = Array(52).fill(0);
+  if (dead.size > 200000) dead.clear();
   tiles.forEach(t => n[t]++);
   function rec() {
     const t = n.findIndex(x => x > 0);
     if (t < 0) return [];
     const key = n.join('');
     if (dead.has(key)) return null;
+    for (let x = t; x < 52; x++) if (n[x] && !usable(n, x)) return null;
     const take = set => {
       set.forEach(x => n[x]--);
       const rest = rec();
@@ -50,11 +65,22 @@ function random(seed) {
   };
 }
 
+// Peut-on poser le chevalet en ne réarrangeant que `depth` combinaisons ?
+// (Si c'est possible avec moins, ça l'est aussi avec `depth`.)
+function reachable(board, tiles, depth, from = 0) {
+  if (!depth) return solve(tiles) !== null;
+  for (let i = from; i <= board.length - depth; i++)
+    if (reachable(board, [...tiles, ...board[i]], depth - 1, i + 1)) return true;
+  return false;
+}
+
 // depth : nombre de combinaisons qu'il ne suffit PAS de réarranger.
 const LEVELS = {
   facile: { sets: 5, rack: 2, depth: 0 },
   moyen: { sets: 6, rack: 3, depth: 1 },
   difficile: { sets: 8, rack: 4, depth: 2 },
+  tresDifficile: { sets: 10, rack: 5, depth: 3 },
+  extreme: { sets: 11, rack: 5, depth: 4 },
 };
 
 function generate(level, number) {
@@ -82,8 +108,7 @@ function generate(level, number) {
     const rack = all.slice(0, k), board = solve(all.slice(k));
     if (!board) continue;
     if (rack.some(t => board.some(s => isValid([...s, t]))) && depth) continue;
-    if (depth >= 1 && board.some(s => solve([...s, ...rack]))) continue;
-    if (depth >= 2 && board.some((s, i) => board.slice(i + 1).some(u => solve([...s, ...u, ...rack])))) continue;
+    if (depth && reachable(board, rack, depth)) continue;
     return { board, rack, solution: solve(all) };
   }
 }
